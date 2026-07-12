@@ -3,12 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Ниша «блокноты» на Uzum — инвест-заметка</title>
-</head>
-<body style="margin:0">
-<style>
-  :root{
+<title>Блокноты на Uzum — стоит ли заходить · инвест-заметка (углублённо)</title>
+<style>  :root{
     --paper:#f4f6f5; --surface:#ffffff; --surface-2:#fbfcfb;
     --ink:#15181c; --muted:#5b646b; --faint:#8b939a; --line:#e3e6e5;
     --accent:#0f766e; --accent-ink:#0a534d; --accent-soft:#d8ebe7;
@@ -42,18 +38,18 @@
     --bad:#b91c1c; --bad-bg:#f6e0df;
   }
   *{box-sizing:border-box}
+  body{margin:0}
   .doc{font-family:var(--sans);color:var(--ink);background:var(--paper);
     line-height:1.6;-webkit-font-smoothing:antialiased;padding:0 20px 96px}
   .col{max-width:var(--wrap);margin:0 auto}
   .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 
-  /* header */
   .masthead{border-bottom:2px solid var(--ink);padding:40px 0 18px;margin-bottom:8px}
   .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
     color:var(--accent-ink);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
   h1{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.02em;margin:14px 0 8px;text-wrap:balance}
-  .dek{font-size:17px;color:var(--muted);max-width:60ch;margin:0}
+  .dek{font-size:17px;color:var(--muted);max-width:62ch;margin:0}
   .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:var(--faint);font-family:var(--mono)}
 
   h2{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;
@@ -67,24 +63,29 @@
   a.src:hover{background:var(--accent-soft)}
   strong{font-weight:650}
 
-  /* verdict banner */
   .verdict{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);
     border-radius:12px;padding:22px 24px;display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
   .verdict .badge{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
     color:var(--warn);background:var(--warn-bg);padding:5px 11px;border-radius:20px;white-space:nowrap}
+  .verdict-good{border-left-color:var(--good)}
+  .verdict-good .badge{color:var(--good);background:var(--good-bg)}
+  .verdict-warn{border-left-color:var(--warn)}
+  .verdict-warn .badge{color:var(--warn);background:var(--warn-bg)}
+  .verdict-bad{border-left-color:var(--bad)}
+  .verdict-bad .badge{color:var(--bad);background:var(--bad-bg)}
   .verdict .vtext{flex:1;min-width:260px}
   .verdict h3{margin:0 0 6px;font-size:19px}
   .verdict p{margin:0;color:var(--muted);font-size:15px}
 
-  /* KPI grid */
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
   .kpi{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:16px 16px 14px}
   .kpi .lbl{font-size:12px;color:var(--muted);margin-bottom:8px}
   .kpi .big{font-family:var(--mono);font-size:23px;font-weight:600;letter-spacing:-.01em}
   .kpi .sub{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:3px}
   .kpi .sub.dn{color:var(--bad)}
+  .kpi .sub.up{color:var(--good)}
 
-  /* verdict rows */
   .dims{display:flex;flex-direction:column;gap:2px;margin-top:6px}
   .dim{display:grid;grid-template-columns:14px 210px 1fr;gap:12px;align-items:start;
     padding:11px 0;border-top:1px solid var(--line)}
@@ -95,7 +96,6 @@
   .dim .dnote{color:var(--muted);font-size:14px}
   @media(max-width:620px){.dim{grid-template-columns:14px 1fr}.dim .dnote{grid-column:2}}
 
-  /* tables */
   .tw{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
   table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
   th,td{text-align:right;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -107,19 +107,16 @@
   tr.lead td{background:var(--accent-soft)}
   .rev{font-family:var(--mono);color:var(--accent-ink);font-weight:600}
 
-  /* findings */
   .finds{display:flex;flex-direction:column;gap:14px}
   .find{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start}
   .find .fn{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:600;padding-top:1px}
   .find .ft{font-weight:650;font-size:15.5px;margin-bottom:2px}
   .find p{margin:0;color:var(--muted);font-size:14.5px}
 
-  /* unit econ P&L */
   .pl th.n,.pl td.n{min-width:104px}
   td.pos{color:var(--good);font-weight:600} td.neg{color:var(--bad);font-weight:600}
   .pct{color:var(--faint);font-size:12px}
 
-  /* calculator */
   .calc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:6px}
   .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
   @media(max-width:640px){.calc-grid{grid-template-columns:1fr}}
@@ -139,7 +136,6 @@
   .out.hero .ov{font-size:27px}
   .calc-note{font-size:12.5px;color:var(--faint);margin:16px 0 0;font-family:var(--mono);line-height:1.5}
 
-  /* sensitivity heatmap */
   .heat td.c{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;text-align:center;color:#0c0f12}
   .heat td.hg{background:var(--good)} .heat td.ha{background:var(--warn)} .heat td.hr{background:var(--bad)}
   .heat th{text-align:center} .heat th:first-child,.heat td:first-child{text-align:left;color:var(--ink)}
@@ -147,13 +143,11 @@
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
 
-  /* callout */
   .call{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin-top:16px}
   .call .ct{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
   ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14.5px}
   li{margin-bottom:7px}
 
-  /* sources */
   .srclist{display:flex;flex-direction:column;gap:0}
   .srcrow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
     padding:13px 0;border-top:1px solid var(--line)}
@@ -165,450 +159,222 @@
   .srcrow a:hover{background:var(--accent-soft);border-color:var(--accent)}
   .foot{padding-top:26px;color:var(--faint);font-size:12.5px;font-family:var(--mono);line-height:1.6}
 </style>
-
-<div class="doc">
-<div class="col">
-
-  <header class="masthead">
-    <div class="kicker"><span class="dot"></span> Uzum · ниша «блокноты» · инвест-заметка</div>
-    <h1>Стоит ли заходить в блокноты — и на чём именно зарабатывать</h1>
-    <p class="dek">Разбор ниши блокнотов на Uzum Market: ёмкость, конкуренты, поисковый спрос и юнит-экономика под бюджет запуска $6 000. Каждая цифра кликается в источник — отчёт ZoomSelling или карточку на Uzum.</p>
-    <div class="meta">
-      <span>Снимок: 11.07.2026 · период 30 дней</span>
-      <span>Курс: 11 950 сум / $1</span>
-      <span>Данные: ZoomSelling Seller+</span>
-    </div>
+</head>
+<body>
+<div class="doc"><div class="col">
+<header class="masthead">
+    <div class="kicker"><span class="dot"></span> Uzum · ниша «блокноты» · инвест-заметка · углублённый прогон</div>
+    <h1>Блокноты на Uzum: рынок мал, но растёт — и деньги не там, где кажется</h1>
+    <p class="dek">Второй, углублённый прогон ниши блокнотов на Uzum Market: реальный тренд год-к-году, двугорбая сезонность, микро-разбор под-сегментов (замки / тематика / подарочные наборы), природа продавцов и двух-раскладочная SEO. Ключевой пересмотр первого прогона: ниша не падает, а растёт; и деньги — в подарочно-тематическом сегменте под узбекскую SEO, а не в commodity-клетке. Каждая цифра кликается в источник ZoomSelling.</p>
+    <div class="meta"><span>Снимок: 12.07.2026 · период 30 дней · динамика 12 мес + YoY</span> <span>Курс: 11 950 сум / $1</span> <span>Данные: ZoomSelling Seller+ · углублённый прогон #2</span></div>
   </header>
-
-  <section>
-    <div class="verdict">
-      <span class="badge">Вердикт · с оговорками</span>
-      <div class="vtext">
-        <h3>Не как основная ставка. Точечно — да.</h3>
-        <p>Рынок мал и падает, а commodity-клетка маржинально мертва для новичка с рекламой. Но ниша рабочая как <strong>1–2 SKU в дифференцированном сегменте</strong> (замок / тематика / подарочный набор, 40–99K сум) с карточкой под узбекские ключи и заходом в щель, которую лидер не закрывает по наличию.</p>
-      </div>
-    </div>
+<section><div class="verdict verdict-warn">
+    <span class="badge">Вердикт · точечно (пересмотр)</span>
+    <div class="vtext"><h3>Рынок мал, но РАСТЁТ год к году. Заходить точечно — в замки/наборы/тематику, не в commodity.</h3><p>Ключевая правка первого прогона: блокноты <strong>не падают, а растут</strong> — <strong>+13% выручки год к году</strong> (июль) и <strong>+27%</strong> (июнь). «−14%» первого прогона оказался артефактом 30-дневного окна, а не трендом. Ёмкость всё ещё мала (<strong>≈ $18,7k/мес</strong>), поэтому вердикт остаётся «точечно, 1–2 SKU», но рамка иная. Деньги и незакрытый спрос — в <strong>дифференцированном сегменте</strong>: блокноты с замком/кодом (щель 5M, слабейший ров), тематические Retro/BTS/аниме (щель 12M) и мужские подарочные наборы (SEO-коэффициент спроса 98 при 366 карточках). Вход — карточка под <strong>узбекские ключи</strong> (blaknot 2,25× русского) с подарочно-тематическим углом, запуск под <strong>два пика — август (школа) и декабрь (Новый год)</strong>.</p></div>
+  </div></section>
+<section><h2>Рынок ниши · 30 дней</h2>
+    <div class="kpis"><div class="kpi"><div class="lbl">Ёмкость</div><div class="big">223,9M</div><div class="sub up">сум/мес · +13% г/г</div></div><div class="kpi"><div class="lbl">Продажи</div><div class="big">6 547</div><div class="sub">штук / мес</div></div><div class="kpi"><div class="lbl">Медиана цены</div><div class="big">40 000</div><div class="sub">сум · ≈ $3,35 (листинг)</div></div><div class="kpi"><div class="lbl">Оборот</div><div class="big">147</div><div class="sub">дней (лето) · 50 в пик</div></div></div>
+    <p style="margin-top:18px">В деньгах рынок мал — <a class="src" href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">≈ $18,7k в месяц</a> (223,9M сум) на всех продавцов — но, в отличие от вывода первого прогона, <strong>не падает</strong>: год назад июль делал 197,9M, сейчас 223,9M — <strong>рост +13% г/г</strong>. Продавцов <strong>841</strong>, активных (с продажами) лишь <strong>23% ≈ 193</strong>; карточек <strong>4 501</strong>, продаётся <strong>31%</strong>. Медиана листинга 40 000 сум. Блокноты — <strong>крупнейшая под-ниша канцтоваров</strong>. Оборот по нише 147 дней — но это летний штиль: в сезонные пики он ускоряется до 50–63 дней.</p>
+    <div class="dims" style="margin-top:22px"><div class="dim"><span class="sdot a"></span><span class="dname">Ёмкость рынка</span><span class="dnote">мала (≈ $18,7k/мес), НО растёт +13–27% г/г — пересмотр «падающей» оценки</span></div><div class="dim"><span class="sdot g"></span><span class="dname">Порог входа по капиталу</span><span class="dnote">дешёвый товар, лёгкая логистика — 1 SKU ≈ $450–500, влезает легко</span></div><div class="dim"><span class="sdot a"></span><span class="dname">Конкуренция</span><span class="dnote">раздроблено (топ-3 25%), лидер молод (174 дн) и остывает; но чистый импорт без моата</span></div><div class="dim"><span class="sdot r"></span><span class="dname">Маржа commodity ~30K</span><span class="dnote">капкан: фикс-сборы Uzum ≈ 38% чека, реклама добивает в ноль</span></div><div class="dim"><span class="sdot g"></span><span class="dname">Маржа дифф. 50–150K</span><span class="dnote">замки/наборы/тематика: 24% на 55K — здоровая; премиум не переполнен карточками</span></div><div class="dim"><span class="sdot g"></span><span class="dname">Щель спроса</span><span class="dnote">тематика упущ. 12M, наборы 5M; SEO-коэф. спроса на наборы 98 при 366 карточках</span></div><div class="dim"><span class="sdot a"></span><span class="dname">Сезонность</span><span class="dnote">двугорбая — школа (авг +59%) + Новый год (дек–янв); летом штиль, важны окна запуска</span></div></div>
   </section>
-
-  <section>
-    <h2>Рынок ниши · 30 дней</h2>
-    <div class="kpis">
-      <div class="kpi"><div class="lbl">Ёмкость</div><div class="big">222,5M</div><div class="sub dn">сум · −14% г/г</div></div>
-      <div class="kpi"><div class="lbl">Продажи</div><div class="big">6 523</div><div class="sub">штук / мес</div></div>
-      <div class="kpi"><div class="lbl">Медиана цены</div><div class="big">40 000</div><div class="sub">сум · ≈ $3,35</div></div>
-      <div class="kpi"><div class="lbl">Оборот</div><div class="big">148</div><div class="sub">дней (по нише)</div></div>
-    </div>
-    <p style="margin-top:18px">В деньгах рынок мал — <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">≈ $18,6k в месяц на всех продавцов</a> — и снижается. При этом блокноты — самая крупная под-ниша канцтоваров (из ~11 под-ниш). Продавцов <strong>840</strong>, активных (с продажами) лишь <strong>23% ≈ 193</strong>; карточек <strong>4 500</strong>, продаётся <strong>31%</strong>. Годовая динамика <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_so7d0u2ngd">школьного авг-сен пика не показывает</a> — максимум объёма приходится на зиму.</p>
-
-    <div class="dims" style="margin-top:22px">
-      <div class="dim"><span class="sdot r"></span><span class="dname">Ёмкость рынка</span><span class="dnote">малая и падает: ≈ $18,6k/мес, −14% к периоду</span></div>
-      <div class="dim"><span class="sdot g"></span><span class="dname">Порог входа по капиталу</span><span class="dnote">дешёвый товар, лёгкая логистика — влезает в $6 000</span></div>
-      <div class="dim"><span class="sdot a"></span><span class="dname">Конкуренция</span><span class="dnote">фрагментирована, но есть укоренённый лидер с 635 отзывами</span></div>
-      <div class="dim"><span class="sdot r"></span><span class="dname">Маржа commodity ~30K</span><span class="dnote">фиксированные сборы ≈ 38% цены, реклама съедает остаток</span></div>
-      <div class="dim"><span class="sdot a"></span><span class="dname">Маржа премиум 40–99K</span><span class="dnote">замки, тематика, наборы — экономика рабочая</span></div>
-      <div class="dim"><span class="sdot a"></span><span class="dname">Щель спроса</span><span class="dnote">лидер теряет ≈ 17% выручки на out-of-stock</span></div>
-      <div class="dim"><span class="sdot a"></span><span class="dname">Сезонность</span><span class="dnote">школьного пика нет; максимум — зима</span></div>
-    </div>
+<section><h2>Динамика рынка · 12 месяцев · сезонность и тренд</h2>
+    <h3>Два пика в году — школа (август) и Новый год; рынок растёт год к году</h3>
+    <p>Реальная выручка ниши по календарным месяцам — <a class="src" href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">ZoomSelling → Ниши</a> (помесячные пресеты периода, снято за оба года). Главное открытие углублённого прогона: у блокнотов <strong>ДВА сезонных пика</strong> — <strong>август</strong> (подготовка к школе, +59% к июлю) и <strong>декабрь–январь</strong> (Новый год, крупнейший). Первый прогон видел только зимний и ошибочно заключил, что «школьного пика нет». Второе: сравнение одинаковых месяцев год к году показывает <strong>рост, а не спад</strong> — июнь 176,6M → 224,7M (+27%), июль 197,9M → 223,9M (+13%).</p>
+    <div class="tw" style="padding:8px 4px"><svg viewBox="0 0 860 344" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
+<title>Помесячная выручка ниши</title>
+<line x1="60" y1="300" x2="820" y2="300" stroke="var(--ink)"/>
+<text x="52" y="304" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">0</text>
+<line x1="60" y1="240" x2="820" y2="240" stroke="var(--line)"/>
+<text x="52" y="244" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">150</text>
+<line x1="60" y1="180" x2="820" y2="180" stroke="var(--line)"/>
+<text x="52" y="184" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">300</text>
+<line x1="60" y1="120" x2="820" y2="120" stroke="var(--line)"/>
+<text x="52" y="124" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">450</text>
+<line x1="60" y1="60" x2="820" y2="60" stroke="var(--line)"/>
+<text x="52" y="64" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">600</text>
+<rect x="73.0" y="174.3" width="37.4" height="125.7" rx="2" fill="var(--accent)"/>
+<text x="91.7" y="168.3" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">314</text>
+<text x="91.7" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">Авг&#x27;25</text>
+<rect x="136.3" y="175.4" width="37.4" height="124.6" rx="2" fill="var(--accent)"/>
+<text x="155.0" y="169.4" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">312</text>
+<text x="155.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Сен</text>
+<rect x="199.7" y="192.9" width="37.4" height="107.1" rx="2" fill="var(--accent)"/>
+<text x="218.3" y="186.9" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">268</text>
+<text x="218.3" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Окт</text>
+<rect x="263.0" y="188.1" width="37.4" height="111.9" rx="2" fill="var(--accent)"/>
+<text x="281.7" y="182.1" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">280</text>
+<text x="281.7" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Ноя</text>
+<rect x="326.3" y="137.7" width="37.4" height="162.3" rx="2" fill="var(--accent)"/>
+<text x="345.0" y="131.7" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">406</text>
+<text x="345.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Дек</text>
+<rect x="389.7" y="60.9" width="37.4" height="239.1" rx="2" fill="var(--accent)"/>
+<text x="408.3" y="54.9" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--accent-ink)">598</text>
+<text x="408.3" y="40" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">пик · Новый год</text>
+<text x="408.3" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">Янв</text>
+<rect x="453.0" y="146.5" width="37.4" height="153.5" rx="2" fill="var(--accent)"/>
+<text x="471.7" y="140.5" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">384</text>
+<text x="471.7" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Фев</text>
+<rect x="516.3" y="128.7" width="37.4" height="171.3" rx="2" fill="var(--accent)"/>
+<text x="535.0" y="122.7" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">428</text>
+<text x="535.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Мар</text>
+<rect x="579.7" y="189.0" width="37.4" height="111.0" rx="2" fill="var(--accent)"/>
+<text x="598.3" y="183.0" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">278</text>
+<text x="598.3" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Апр</text>
+<rect x="643.0" y="192.8" width="37.4" height="107.2" rx="2" fill="var(--accent)"/>
+<text x="661.7" y="186.8" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">268</text>
+<text x="661.7" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Май</text>
+<rect x="706.3" y="210.1" width="37.4" height="89.9" rx="2" fill="var(--accent)"/>
+<text x="725.0" y="204.1" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">225</text>
+<text x="725.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Июн</text>
+<rect x="769.7" y="210.4" width="37.4" height="89.6" rx="2" fill="var(--accent)" opacity="0.45"/>
+<text x="788.3" y="204.4" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--faint)">224</text>
+<text x="788.3" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--faint)">Июл*</text>
+<text x="788.3" y="336" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--good)">+13% г/г</text>
+</svg></div>
+    <div class="legend" style="margin-top:4px"><span><i style="background:var(--accent)"></i> выручка ниши, млн сум/мес (реальные данные обоих лет)</span></div>
+    <div class="tw"><table class="pl"><thead><tr><th>Месяц</th><th class="n">Выручка</th><th class="n">Продажи, шт</th><th class="n">Δ мес</th></tr></thead><tbody><tr><td>Август &#x27;25 (школьный пик)</td><td class="n">314,3M</td><td class="n">9 606</td><td class="n pos">+59%</td></tr><tr><td>Сентябрь &#x27;25</td><td class="n">311,6M</td><td class="n">7 550</td><td class="n ">−1%</td></tr><tr><td>Октябрь &#x27;25</td><td class="n">267,8M</td><td class="n">7 284</td><td class="n neg">−14%</td></tr><tr><td>Ноябрь &#x27;25</td><td class="n">279,8M</td><td class="n">7 452</td><td class="n pos">+4%</td></tr><tr><td>Декабрь &#x27;25 (пик NY)</td><td class="n">405,8M</td><td class="n">7 961</td><td class="n pos">+45%</td></tr><tr><td>Январь &#x27;26 (пик NY)</td><td class="n">597,8M</td><td class="n">12 567</td><td class="n pos">+47%</td></tr><tr><td>Февраль &#x27;26</td><td class="n">383,8M</td><td class="n">9 859</td><td class="n neg">−36%</td></tr><tr><td>Март &#x27;26</td><td class="n">428,3M</td><td class="n">11 424</td><td class="n pos">+12%</td></tr><tr><td>Апрель &#x27;26</td><td class="n">277,5M</td><td class="n">8 137</td><td class="n neg">−35%</td></tr><tr><td>Май &#x27;26</td><td class="n">268,0M</td><td class="n">7 433</td><td class="n ">−3%</td></tr><tr><td>Июнь &#x27;26</td><td class="n">224,7M</td><td class="n">6 784</td><td class="n neg">−16%</td></tr><tr><td>Июль &#x27;26 (30 дн)*</td><td class="n">223,9M</td><td class="n">6 547</td><td class="n ">−0,4%</td></tr><tr class="lead"><td>YoY: июль &#x27;25 → &#x27;26</td><td class="n">197,9M → 223,9M</td><td class="n">5 983 → 6 547</td><td class="n pos">+13%</td></tr></tbody></table></div>
+    <p style="margin-top:10px;font-size:12.5px;color:var(--faint)">* Июль &#x27;26 — скользящие последние 30 дней (11.06–10.07), не полный календарный месяц. Δ мес — к предыдущему периоду. Строка YoY — сравнение одинаковых календарных месяцев год к году.</p>
+    <div class="call"><div class="ct">Как читать</div><p style="margin:0;color:var(--muted);font-size:14.5px">Двугорбый профиль виден в графике сразу: <strong>первый высокий бар слева — август '25 (школа, +59% к июлю)</strong>, второй горб — <strong>декабрь–январь (Новый год)</strong>, самый крупный. Между ними осеннее плато, летом (июнь–июль) штиль и оборот замедляется до 147 дней. Но год к году рынок <strong>растёт</strong>: июнь +27%, июль +13% — это расширяющаяся, а не падающая ниша (первый прогон принял сезонный сход после января за тренд). Вывод для запуска: <strong>разгонять карточки к ДВУМ пикам — августу (школа) и декабрю (NY)</strong>, а не входить в летний штиль.</p></div>
   </section>
-
-  <section>
-    <h2>Динамика рынка · с начала года</h2>
-    <h3>Пик — Новый год; с тех пор рынок просел примерно на 62%</h3>
-    <p>Выручка ниши по календарным месяцам 2026 — реальные данные <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">ZoomSelling → Ниши</a> (помесячные пресеты периода). За <strong>янв–июн 2026 объём ниши — 2,18 млрд сум (≈ $182k) и 56 204 продажи</strong>. Январь дал пик 597,8M (Новый год), к июню объём упал до 224,7M; текущий run-rate ≈ 222M/мес.</p>
-    <div class="tw" style="padding:8px 4px">
-      <svg viewBox="0 0 860 344" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
-        <title>Помесячная выручка ниши блокнотов с начала 2026 года</title>
-        <desc>Выручка пикует в январе на 597,8 млн сум, падает в феврале, отскакивает в марте и затем снижается до 224,7 млн в июне — примерно на 62 процента ниже января. Июль показан по скользящим 30 дням.</desc>
-        <line x1="60" y1="60" x2="820" y2="60" stroke="var(--line)"/>
-        <line x1="60" y1="140" x2="820" y2="140" stroke="var(--line)"/>
-        <line x1="60" y1="220" x2="820" y2="220" stroke="var(--line)"/>
-        <line x1="60" y1="300" x2="820" y2="300" stroke="var(--ink)" stroke-width="1"/>
-        <text x="52" y="64" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">600</text>
-        <text x="52" y="144" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">400</text>
-        <text x="52" y="224" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">200</text>
-        <text x="52" y="304" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">0</text>
-        <rect x="86.29" y="60.88" width="56" height="239.12" rx="2" fill="var(--accent)"/>
-        <rect x="194.86" y="146.48" width="56" height="153.52" rx="2" fill="var(--accent)"/>
-        <rect x="303.43" y="128.68" width="56" height="171.32" rx="2" fill="var(--accent)"/>
-        <rect x="412" y="189" width="56" height="111" rx="2" fill="var(--accent)"/>
-        <rect x="520.57" y="192.8" width="56" height="107.2" rx="2" fill="var(--accent)"/>
-        <rect x="629.14" y="210.12" width="56" height="89.88" rx="2" fill="var(--accent)"/>
-        <rect x="737.71" y="211" width="56" height="89" rx="2" fill="var(--accent)" opacity="0.45"/>
-        <text x="114.29" y="54.9" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--accent-ink)">598</text>
-        <text x="222.86" y="140.5" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">384</text>
-        <text x="331.43" y="122.7" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">428</text>
-        <text x="440" y="183" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">278</text>
-        <text x="548.57" y="186.8" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">268</text>
-        <text x="657.14" y="204.1" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">225</text>
-        <text x="765.71" y="205" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--faint)">223</text>
-        <text x="114.29" y="40" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">пик · Новый год</text>
-        <text x="114.29" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">Янв</text>
-        <text x="222.86" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Фев</text>
-        <text x="331.43" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Мар</text>
-        <text x="440" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Апр</text>
-        <text x="548.57" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Май</text>
-        <text x="657.14" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Июн</text>
-        <text x="765.71" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--faint)">Июл*</text>
-        <text x="765.71" y="336" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--bad)">−62% от янв</text>
-      </svg>
-    </div>
-    <div class="legend" style="margin-top:4px">
-      <span><i style="background:var(--accent)"></i> выручка ниши, млн сум/мес (реальные данные)</span>
-      <span>медиана цены стабильна 37–40K сум весь период</span>
-    </div>
-    <div class="tw">
-      <table class="pl">
-        <thead><tr><th>Месяц 2026</th><th class="n">Выручка</th><th class="n">Продажи, шт</th><th class="n">Δ мес</th></tr></thead>
-        <tbody>
-          <tr><td>Январь</td><td class="n">597,8M</td><td class="n">12 567</td><td class="n pos">+47%</td></tr>
-          <tr><td>Февраль</td><td class="n">383,8M</td><td class="n">9 859</td><td class="n neg">−36%</td></tr>
-          <tr><td>Март</td><td class="n">428,3M</td><td class="n">11 424</td><td class="n pos">+12%</td></tr>
-          <tr><td>Апрель</td><td class="n">277,5M</td><td class="n">8 137</td><td class="n neg">−35%</td></tr>
-          <tr><td>Май</td><td class="n">268,0M</td><td class="n">7 433</td><td class="n">−3%</td></tr>
-          <tr><td>Июнь</td><td class="n">224,7M</td><td class="n">6 784</td><td class="n neg">−16%</td></tr>
-          <tr class="lead"><td>Итого янв–июн</td><td class="n">2,18 млрд</td><td class="n">56 204</td><td class="n">—</td></tr>
-          <tr><td>Июль (30 дн)*</td><td class="n">222,5M</td><td class="n">6 523</td><td class="n neg">−14%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:10px;font-size:12.5px;color:var(--faint)">* Июль — скользящие последние 30 дней (11.06–10.07), не полный календарный месяц.</p>
-    <div class="call">
-      <div class="ct">Как читать</div>
-      <p style="margin:0;color:var(--muted);font-size:14.5px">Рынок сконцентрирован в Q1: <strong>один январь дал 27% всего объёма с начала года</strong>. С февраля — устойчивое охлаждение, к июню −62% от января. Важно: <strong>медиана цены весь период стабильна (37–40K сум)</strong> — падает объём, а не цена. Значит это спад спроса после праздников, а не ценовая война. Для запуска вывод прямой: целиться в предновогодний разгон (окт–дек), а не входить в летний спад.</p>
-    </div>
+<section><h2>Конкуренты · кто и на чём</h2>
+    <p>Углублённый срез топ-карточек — <a class="src" href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_it28tcl3pd">ZoomSelling → Подбор товаров → по карточкам</a> (даёт возраст «Дней на Uzum» и упущенную выручку). Лидер — <strong>Housefect</strong> (ИП Musayev): его «Блокнот в клетку А5» держит №1, но карточке всего <strong>174 дня</strong> и она уже остывает (−15%). Ключевое: под лидером — не длинный commodity-хвост, а <strong>дифференцированные под-сегменты с высокой упущенной выручкой</strong>: подарочный набор 146K (упущ. 5M), классические замки (упущ. 5M, всего 83 отзыва), тематические Retro/Travel (упущ. 12M).</p>
+    <div class="tw"><table><thead><tr><th>Товар (карточка)</th><th class="n">Цена, сум</th><th class="n">Отзывы</th><th class="n">Выручка/мес</th></tr></thead><tbody><tr class="lead"><td><strong>Блокнот в клетку А5, 100 л. — Housefect</strong> (лидер, 174 дн, упущ. 3M)</td><td class="n">29 700</td><td class="n">635</td><td class="n rev">18,5M</td></tr><tr><td>Минимализм, прозрачн. обложка А5/В5 — Dream bazaar (116 дн, +58%)</td><td class="n">21 400</td><td class="n">149</td><td class="n">11,1M</td></tr><tr><td>Мужской подарочный набор с ручкой — Globus (упущ. 5M, премиум)</td><td class="n">145 840</td><td class="n">373</td><td class="n">9,1M</td></tr><tr><td>Классические запертые дневники / замок-код — Special_items (упущ. 5M, ров 83)</td><td class="n">53 930</td><td class="n">83</td><td class="n">6,9M</td></tr><tr><td>Тематические Retro / Travel / Flowers / Love — nanoART (упущ. 12M!)</td><td class="n">51 680</td><td class="n">664</td><td class="n">6,4M</td></tr><tr><td>Блокнот с замком-сердечком, подарок — kans beauty (+489%)</td><td class="n">35 544</td><td class="n">393</td><td class="n">5,8M</td></tr><tr><td>Минимализм А5, новинка — Housefect#2 (38 дн, +426%)</td><td class="n">29 700</td><td class="n">37</td><td class="n">6,1M</td></tr></tbody></table></div>
+    <p style="margin-top:14px;font-size:13px;color:var(--faint)">Полный листинг — <a class="src" href="https://uzum.uz/ru/search?query=%D0%B1%D0%BB%D0%BE%D0%BA%D0%BD%D0%BE%D1%82">витрина «блокнот» на Uzum</a> (≈ 3 300 карточек) · табличный срез с возрастом и упущенной выручкой — <a class="src" href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_it28tcl3pd">ZoomSelling → Подбор товаров</a>. Цена в таблице — эффективная (выручка/штуки); «цена средняя» ZS у карточек с многими SKU выше. Что продаётся с отзывами: <strong>замки/кодовые, тематическая эстетика (Retro, BTS, аниме, Pinterest), подарочные наборы</strong>.</p>
   </section>
-
-  <section>
-    <h2>Конкуренты · кто и на чём</h2>
-    <p>Капитан категории — <strong>Housefect (ИП Musayev)</strong>: держит и №1 по объёму, и вездесущую рекламируемую карточку. Его хит имеет 635 отзывов — это моат, в лоб «клеткой за 29 700» не пробивается. Дальше — длинный хвост мелких карточек.</p>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Товар</th><th class="n">Цена, сум</th><th class="n">Отзывы</th><th class="n">Выручка/мес</th></tr></thead>
-        <tbody>
-          <tr class="lead"><td><a class="src" href="https://uzum.uz/ru/product/bloknot-v-kletku-chernyj---1-2279114?skuId=8159495">Блокнот в клетку А5, 100 л. — Housefect</a></td><td class="n">29 700</td><td class="n">635</td><td class="n rev">≈ 20M</td></tr>
-          <tr><td>Блокнот А5 минимализм, +100 л. — Housefect</td><td class="n">29 700</td><td class="n">37</td><td class="n">6,2M</td></tr>
-          <tr><td>Блокнот исламский JooyDoo, А5</td><td class="n">27 000</td><td class="n">1 293</td><td class="n">—</td></tr>
-          <tr><td>Блокнот с замком-сердечком</td><td class="n">38 900</td><td class="n">341–394</td><td class="n">—</td></tr>
-          <tr><td>Блокнот с кодовым замком, А5</td><td class="n">33 950–62 000</td><td class="n">140–242</td><td class="n">—</td></tr>
-          <tr><td>Креативный цветочный дневник, В6</td><td class="n">39 990</td><td class="n">147</td><td class="n">2,7M</td></tr>
-          <tr><td>Блокнот шоколад с ароматом</td><td class="n">19 300</td><td class="n">492</td><td class="n">—</td></tr>
-          <tr><td>Премиум: Гарри Поттер с замком / наборы</td><td class="n">148 400 / 150 000</td><td class="n">8–</td><td class="n">—</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:14px;font-size:13px;color:var(--faint)">Полный листинг конкурентов с ценами и отзывами — <a class="src" href="https://uzum.uz/ru/search?query=%D0%B1%D0%BB%D0%BE%D0%BA%D0%BD%D0%BE%D1%82">витрина «блокноты» на Uzum</a> (3 326 карточек) · табличный срез — <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_it28tcl3pd">ZoomSelling → Подбор товаров</a>.</p>
+<section><h2>Топ-карточки · моментум лидера</h2>
+    <h3>Лидер молод (174 дн) и остывает; верх обновляется каждые 1–4 месяца</h3>
+    <p>Продажи карточки-лидера Housefect «Блокнот в клетку А5» по 30-дневным окнам — <a class="src" href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_it28tcl3pd">ZoomSelling, prod_id 2279114</a>. Карточка появилась ~19.01.2026 (возраст 174 дня), взлетела к пику в марте (~903/мес) и с тех пор снижается: последние 30 дней <strong>624 шт против ≈ 734 в предыдущие</strong> — <strong>−15% за месяц</strong>. Лидер хорошо затарен (остаток 733), но теряет ~3M (≈16%) выручки на out-of-stock — спрос выше поставки.</p>
+    <div class="tw" style="padding:8px 4px"><svg viewBox="0 0 860 300" width="100%" role="img" style="min-width:520px;display:block" xmlns="http://www.w3.org/2000/svg">
+<title>Моментум карточки-лидера по 30-дневным окнам</title>
+<line x1="60" y1="235" x2="820" y2="235" stroke="var(--ink)"/>
+<text x="52" y="239" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">0</text>
+<line x1="60" y1="142" x2="820" y2="142" stroke="var(--line)"/>
+<text x="52" y="146" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">400</text>
+<line x1="60" y1="50" x2="820" y2="50" stroke="var(--line)"/>
+<text x="52" y="54" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">800</text>
+<rect x="200" y="65.3" width="180" height="169.7" rx="2" fill="var(--accent)" opacity="0.5"/>
+<rect x="500" y="90.7" width="180" height="144.3" rx="2" fill="var(--accent)"/>
+<text x="290" y="57.3" text-anchor="middle" font-size="13" font-family="var(--mono)" fill="var(--muted)">734</text>
+<text x="590" y="82.7" text-anchor="middle" font-size="13.5" font-family="var(--mono)" fill="var(--accent-ink)">624</text>
+<text x="590" y="66.7" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--good)">−15% · остывает</text>
+<text x="290" y="255" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">предыдущие 30 дн</text>
+<text x="590" y="255" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--ink)">последние 30 дн</text>
+<text x="440" y="285" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--faint)">продажи карточки-лидера, шт · пик был в марте ≈ 903, сейчас на ⅓ ниже</text>
+</svg></div>
+    <p style="margin-top:6px">Но под лидером — не мёртвый хвост, а <strong>молодые растущие карточки</strong> в дифференцированных под-сегментах (данные по карточкам, 30 дней):</p>
+    <div class="tw"><table class="pl"><thead><tr><th>Карточка</th><th class="n">Продаж/мес</th><th class="n">Выручка/мес</th><th>Тренд</th></tr></thead><tbody><tr class="lead"><td>Блокнот клетка А5 — Housefect (лидер)</td><td class="n">624</td><td class="n">18,5M</td><td class="neg">−15% · остывает</td></tr><tr><td>Минимализм новинка А5 — Housefect#2 (38 дн)</td><td class="n">205</td><td class="n">6,1M</td><td class="pos">+426% · взлёт</td></tr><tr><td>Замок-сердечко подарок — kans beauty</td><td class="n">160</td><td class="n">5,8M</td><td class="pos">+489% · взлёт</td></tr><tr><td>Тематические Retro/Travel — nanoART</td><td class="n">155</td><td class="n">6,4M</td><td class="">упущ. 12M (дефицит)</td></tr></tbody></table></div>
+    <div class="call"><div class="ct">Что это меняет в решении</div><p style="margin:0;color:var(--muted);font-size:14.5px">Лидеру всего ~6 месяцев, и он уже на ⅓ ниже пика — <strong>«вечного» хита в блокнотах нет</strong>, место №1 не занято прочно. Одновременно свежие карточки в дифференцированных сегментах <strong>взлетают на +426…+489% за месяц</strong> (минимализм-новинка 38 дней; замок-сердечко). Вывод: планировать не один SKU навсегда, а <strong>серию карточек</strong> — и целить в под-сегмент, где лидер стар и не закрывает спрос (тематические: лидер 706 дней, остаток всего 18, товар улетает за 5 дней, упущено 12M).</p></div>
   </section>
-
-  <section>
-    <h2>Топ-карточки · моментум по месяцам</h2>
-    <h3>Даже лидер прошёл пик — карточка молодая и уже сдаёт</h3>
-    <p>Помесячные продажи (шт.) карточки-лидера «Блокнот в клетку А5» — Housefect. Появилась <strong>19.01.2026</strong>, взлетела к пику в марте и с тех пор снижается. Данные — <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_cybqaa1kfd">ZoomSelling → Карточка товара, prod_id 2279114</a> (30-дневные периоды).</p>
-    <div class="tw" style="padding:8px 4px">
-      <svg viewBox="0 0 860 344" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
-        <title>Помесячные продажи карточки-лидера блокнотов</title>
-        <desc>Продажи растут от старта в январе к пику 903 штуки в марте, затем снижаются до 612 в июле — примерно на треть ниже пика.</desc>
-        <line x1="60" y1="40" x2="820" y2="40" stroke="var(--line)"/>
-        <line x1="60" y1="105" x2="820" y2="105" stroke="var(--line)"/>
-        <line x1="60" y1="170" x2="820" y2="170" stroke="var(--line)"/>
-        <line x1="60" y1="235" x2="820" y2="235" stroke="var(--line)"/>
-        <line x1="60" y1="300" x2="820" y2="300" stroke="var(--ink)"/>
-        <text x="52" y="44" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">1000</text>
-        <text x="52" y="109" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">750</text>
-        <text x="52" y="174" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">500</text>
-        <text x="52" y="239" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">250</text>
-        <text x="52" y="304" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">0</text>
-        <rect x="91.3" y="170" width="64" height="130" rx="2" fill="var(--accent)" opacity="0.5"/>
-        <rect x="218" y="65.2" width="64" height="234.8" rx="2" fill="var(--accent)"/>
-        <rect x="344.7" y="91.2" width="64" height="208.8" rx="2" fill="var(--accent)"/>
-        <rect x="471.3" y="116" width="64" height="184" rx="2" fill="var(--accent)"/>
-        <rect x="598" y="108.4" width="64" height="191.6" rx="2" fill="var(--accent)"/>
-        <rect x="724.7" y="140.9" width="64" height="159.1" rx="2" fill="var(--accent)"/>
-        <text x="123.3" y="162" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">~500</text>
-        <text x="250" y="57" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--accent-ink)">903</text>
-        <text x="376.7" y="83" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">803</text>
-        <text x="503.3" y="108" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">708</text>
-        <text x="630" y="100" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">737</text>
-        <text x="756.7" y="133" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--bad)">612</text>
-        <text x="250" y="40" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">пик</text>
-        <text x="123.3" y="318" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">старт·янв</text>
-        <text x="250" y="318" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">Мар</text>
-        <text x="376.7" y="318" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Апр</text>
-        <text x="503.3" y="318" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Май</text>
-        <text x="630" y="318" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Июн</text>
-        <text x="756.7" y="318" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Июл</text>
-        <text x="756.7" y="336" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--bad)">−32% от пика</text>
-      </svg>
-    </div>
-    <p style="margin-top:6px">Текущее положение самых больших карточек ниши (продажи за 30 дней, данные плагина на <a class="src" href="https://uzum.uz/ru/search?query=%D0%B1%D0%BB%D0%BE%D0%BA%D0%BD%D0%BE%D1%82">витрине Uzum</a>):</p>
-    <div class="tw">
-      <table class="pl">
-        <thead><tr><th>Карточка</th><th class="n">Продаж/мес</th><th class="n">Выручка/мес</th><th>Тренд</th></tr></thead>
-        <tbody>
-          <tr class="lead"><td>Блокнот в клетку А5 — Housefect</td><td class="n">612</td><td class="n">18,1M</td><td class="neg">−17% · остывает</td></tr>
-          <tr><td>Блокнот А5 минимализм — Housefect</td><td class="n">210</td><td class="n">6,2M</td><td>тот же продавец</td></tr>
-          <tr><td>Креативный цветочный В6 — Secret leaves</td><td class="n">74</td><td class="n">2,7M</td><td>малый объём</td></tr>
-          <tr><td>Блокнот Малый BRAUBERG А6</td><td class="n">8</td><td class="n">0,2M</td><td>хвост</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="call">
-      <div class="ct">Что это меняет в решении</div>
-      <p style="margin:0;color:var(--muted);font-size:14.5px">Лидеру ниши всего ~6 месяцев, и он уже на ⅓ ниже пика — <strong>хиты в блокнотах живут недолго и место №1 не занято прочно</strong>. Ниже лидера — резкий обрыв: №2 (тот же Housefect) втрое меньше, №3 уже 74 шт/мес. Значит зайти в первую пятёрку реально с одной сильной дифференцированной карточкой, но рассчитывать на «вечный» хит нельзя — планировать надо серию обновлений, а не один SKU навсегда. Помесячную линию показываем только для лидера: у карточек с 8–74 продажами в месяц месячные числа — уже шум.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Распределение объёма · продавцы и цены</h2>
-    <h3>Раздробленный рынок; деньги — в середине ценовой полки</h3>
-    <p>Как делится объём ниши (последние 30 дней, 222,5M сум / 6 523 шт, данные <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_usw9zoa0cd">ZoomSelling → Селлеры</a> и <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_g4o1a65bfd">Ценовая сегментация</a>).</p>
-
-    <h3 style="font-size:16px;margin-top:22px">Топ-3 продавца против остальных</h3>
-    <div class="tw" style="padding:8px 4px">
-      <svg viewBox="0 0 860 122" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
-        <title>Доля топ-3 продавцов в нише блокнотов</title>
-        <desc>Топ-3 продавца держат 25,2% объёма ниши, остальные 837 продавцов — 74,8%. Лидер Housefect — 11,65%.</desc>
-        <rect x="40" y="45" width="90.87" height="46" fill="var(--accent)"/>
-        <rect x="130.87" y="45" width="53.9" height="46" fill="var(--accent)" opacity="0.62"/>
-        <rect x="184.77" y="45" width="52.2" height="46" fill="var(--accent)" opacity="0.38"/>
-        <rect x="236.97" y="45" width="583.03" height="46" fill="var(--muted)" opacity="0.25" stroke="var(--line)"/>
-        <text x="85.4" y="37" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--accent-ink)">11,6%</text>
-        <text x="157.8" y="37" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">6,9%</text>
-        <text x="210.9" y="37" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">6,7%</text>
-        <text x="528.5" y="72" text-anchor="middle" font-size="12.5" font-family="var(--mono)" fill="var(--muted)">Остальные ≈ 837 продавцов · 74,8%</text>
-        <text x="85.4" y="107" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Housefect</text>
-        <text x="157.8" y="107" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--faint)">Xasanov</text>
-        <text x="215" y="107" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--faint)">Uzum</text>
-      </svg>
-    </div>
-    <div class="tw">
-      <table class="pl">
-        <thead><tr><th>Продавец (юрлицо)</th><th class="n">Выручка</th><th class="n">Доля ниши</th><th class="n">Продажи</th></tr></thead>
-        <tbody>
-          <tr class="lead"><td>ИП Musayev — магазин Housefect</td><td class="n">25,9M</td><td class="n">11,65%</td><td class="n">844</td></tr>
-          <tr><td>ИП Xasanov Hamidulla</td><td class="n">15,4M</td><td class="n">6,91%</td><td class="n">429</td></tr>
-          <tr><td>ООО «Uzum market» (сам маркетплейс)</td><td class="n">14,9M</td><td class="n">6,69%</td><td class="n">833</td></tr>
-          <tr class="lead"><td>Топ-3 вместе</td><td class="n">56,2M</td><td class="n">25,25%</td><td class="n">2 106</td></tr>
-          <tr><td>Остальные ≈ 837 продавцов</td><td class="n">166,3M</td><td class="n">74,75%</td><td class="n">4 417</td></tr>
-        </tbody>
-      </table>
-    </div>
-
+<section><h2>Распределение объёма · продавцы и цены</h2>
+    <h3>Чистый импорт без производственного моата; деньги в 40–60K, премиум не переполнен</h3>
+    <p>Как делится объём ниши (30 дней, 223,9M сум / 6 547 шт) — <a class="src" href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_usw9zoa0cd">ZoomSelling → Селлеры</a> и <a class="src" href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_g4o1a65bfd">Ценовая сегментация</a>. Важное наблюдение по природе продавцов: <strong>все крупные — ИП (физлица-перекупщики) и сам Uzum, ни одной производственной фабрики (MCHJ)</strong> — категория <strong>чисто импортная</strong> (Китай→ресейл). Локального моата по себестоимости нет (в отличие от пижам), новый импортёр входит на равных — но и ценой отстроиться нельзя.</p>
+    <h3 style="font-size:16px;margin-top:22px">Топ-продавцы против остальных</h3>
+    <div class="tw" style="padding:8px 4px"><svg viewBox="0 0 860 122" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
+<title>Доля топ-продавцов в нише</title>
+<rect x="40.0" y="45" width="90.9" height="46" fill="var(--accent)" opacity="1.0"/>
+<text x="85.5" y="37" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--accent-ink)">11,7%</text>
+<text x="85.5" y="108" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted)">Housefect</text>
+<rect x="130.9" y="45" width="54.4" height="46" fill="var(--accent)" opacity="0.62"/>
+<text x="158.1" y="37" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">7,0%</text>
+<text x="158.1" y="108" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--faint)">Xasanov</text>
+<rect x="185.3" y="45" width="53.4" height="46" fill="var(--accent)" opacity="0.38"/>
+<text x="212.0" y="37" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">6,8%</text>
+<text x="212.0" y="108" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--faint)">Uzum</text>
+<rect x="238.7" y="45" width="581.3" height="46" fill="var(--muted)" opacity="0.25" stroke="var(--line)"/>
+<text x="529.3" y="72" text-anchor="middle" font-size="12.5" font-family="var(--mono)" fill="var(--muted)">Остальные ≈ 820 продавцов · 74,5%</text>
+</svg></div>
+    <div class="tw"><table class="pl"><thead><tr><th>Продавец (юрлицо)</th><th class="n">Выручка</th><th class="n">Доля ниши</th><th class="n">Продажи</th></tr></thead><tbody><tr class="lead"><td>ИП Musayev (магазин Housefect)</td><td class="n">26,1M</td><td class="n">11,66%</td><td class="n">851</td></tr><tr><td>ИП Xasanov Hamidulla</td><td class="n">15,6M</td><td class="n">6,97%</td><td class="n">430</td></tr><tr><td>ООО «Uzum market» (маркетплейс)</td><td class="n">15,3M</td><td class="n">6,84%</td><td class="n">851</td></tr><tr class="lead"><td>Топ-3 вместе</td><td class="n">57,0M</td><td class="n">25,47%</td><td class="n">2 132</td></tr><tr><td>Остальные ≈ 820 продавцов (все ИП)</td><td class="n">≈ 167M</td><td class="n">74,53%</td><td class="n">≈ 4 415</td></tr></tbody></table></div>
     <h3 style="font-size:16px;margin-top:28px">Товары по ценовым сегментам</h3>
-    <div class="tw" style="padding:8px 4px">
-      <svg viewBox="0 0 860 342" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
-        <title>Распределение выручки и штук ниши блокнотов по ценовым сегментам</title>
-        <desc>По штукам спрос смещён в дешёвые сегменты до 40 тысяч сум, по выручке центр тяжести в 20–60 тысяч; сегмент 40–60 тысяч даёт наибольшую долю выручки 29 процентов.</desc>
-        <line x1="60" y1="40" x2="820" y2="40" stroke="var(--line)"/>
-        <line x1="60" y1="105" x2="820" y2="105" stroke="var(--line)"/>
-        <line x1="60" y1="170" x2="820" y2="170" stroke="var(--line)"/>
-        <line x1="60" y1="235" x2="820" y2="235" stroke="var(--line)"/>
-        <line x1="60" y1="300" x2="820" y2="300" stroke="var(--ink)"/>
-        <text x="52" y="44" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">40%</text>
-        <text x="52" y="109" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">30%</text>
-        <text x="52" y="174" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">20%</text>
-        <text x="52" y="239" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">10%</text>
-        <text x="52" y="304" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">0</text>
-        <rect x="94" y="227.85" width="38" height="72.15" fill="var(--accent)"/>
-        <rect x="140" y="140.75" width="38" height="159.25" fill="#d4537e"/>
-        <rect x="246" y="114.75" width="38" height="185.25" fill="var(--accent)"/>
-        <rect x="292" y="70.55" width="38" height="229.45" fill="#d4537e"/>
-        <rect x="398" y="110.85" width="38" height="189.15" fill="var(--accent)"/>
-        <rect x="444" y="130.35" width="38" height="169.65" fill="#d4537e"/>
-        <rect x="550" y="195.35" width="38" height="104.65" fill="var(--accent)"/>
-        <rect x="596" y="241.5" width="38" height="58.5" fill="#d4537e"/>
-        <rect x="702" y="201.85" width="38" height="98.15" fill="var(--accent)"/>
-        <rect x="748" y="267.5" width="38" height="32.5" fill="#d4537e"/>
-        <text x="113" y="221" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">11%</text>
-        <text x="159" y="134" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">25%</text>
-        <text x="265" y="108" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--accent-ink)">29%</text>
-        <text x="311" y="64" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">35%</text>
-        <text x="417" y="104" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">16%</text>
-        <text x="463" y="124" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">9%</text>
-        <text x="569" y="189" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">15%</text>
-        <text x="615" y="261" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">5%</text>
-        <text x="113" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">&lt;20K</text>
-        <text x="265" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">20–40K</text>
-        <text x="417" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">40–60K</text>
-        <text x="569" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">60–100K</text>
-        <text x="721" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">100K+</text>
-      </svg>
-    </div>
-    <div class="legend" style="margin-top:4px">
-      <span><i style="background:var(--accent)"></i> доля выручки</span>
-      <span><i style="background:#d4537e"></i> доля штук</span>
-      <span>сегменты в сум</span>
-    </div>
-    <div class="tw">
-      <table class="pl">
-        <thead><tr><th>Ценовой сегмент</th><th class="n">Выручка</th><th class="n">% выручки</th><th class="n">Продажи</th><th class="n">% штук</th></tr></thead>
-        <tbody>
-          <tr><td>&lt; 20 000 (бюджет)</td><td class="n">24,6M</td><td class="n">11,1%</td><td class="n">1 600</td><td class="n">24,5%</td></tr>
-          <tr><td>20 000–40 000 (масс-маркет)</td><td class="n">63,5M</td><td class="n">28,5%</td><td class="n">2 300</td><td class="n">35,3%</td></tr>
-          <tr class="lead"><td>40 000–60 000 (ядро выручки)</td><td class="n">64,8M</td><td class="n">29,1%</td><td class="n">1 700</td><td class="n">26,1%</td></tr>
-          <tr><td>60 000–100 000 (выше среднего)</td><td class="n">35,9M</td><td class="n">16,1%</td><td class="n">584</td><td class="n">9,0%</td></tr>
-          <tr><td>100 000+ (премиум)</td><td class="n">33,6M</td><td class="n">15,1%</td><td class="n">329</td><td class="n">5,0%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="call">
-      <div class="ct">Что это меняет в решении</div>
-      <p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Продавцы:</strong> рынок раздроблен — топ-3 держат лишь 25%, остальные 837 продавцов — 75%. Явной монополии нет, место в топе открыто; но #1 (Housefect) уже вдвое крупнее #2, а #3 — сам маркетплейс. <strong>Цены:</strong> по штукам спрос смещён в дёшево (&lt;40K = 60% продаж), но деньги — в середине: <strong>20–60K даёт 58% выручки, а 40–60K — крупнейший сегмент (29%)</strong>. Премиум 100K+ — лишь 5% штук, но 15% выручки. Вывод: <strong>вход в 40–60K</strong> даёт лучший баланс объёма и маржи (совпадает с юнит-экономикой на 55K), а премиум 100K+ — нишевый апсайд с меньшей конкуренцией.</p>
-    </div>
+    <div class="tw" style="padding:8px 4px"><svg viewBox="0 0 860 342" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
+<title>Распределение выручки и штук по ценовым сегментам</title>
+<line x1="60" y1="300" x2="820" y2="300" stroke="var(--ink)"/>
+<text x="52" y="304" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">0%</text>
+<line x1="60" y1="235" x2="820" y2="235" stroke="var(--line)"/>
+<text x="52" y="239" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">10%</text>
+<line x1="60" y1="170" x2="820" y2="170" stroke="var(--line)"/>
+<text x="52" y="174" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">20%</text>
+<line x1="60" y1="105" x2="820" y2="105" stroke="var(--line)"/>
+<text x="52" y="109" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">30%</text>
+<line x1="60" y1="40" x2="820" y2="40" stroke="var(--line)"/>
+<text x="52" y="44" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">40%</text>
+<rect x="94" y="228.5" width="38" height="71.5" fill="var(--accent)"/>
+<rect x="140" y="141.4" width="38" height="158.6" fill="#d4537e"/>
+<text x="113" y="222.5" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">11%</text>
+<text x="159" y="135.4" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">24%</text>
+<text x="113" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">&lt;20K</text>
+<rect x="246" y="116.7" width="38" height="183.3" fill="var(--accent)"/>
+<rect x="292" y="71.8" width="38" height="228.2" fill="#d4537e"/>
+<text x="265" y="110.7" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">28%</text>
+<text x="311" y="65.8" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">35%</text>
+<text x="265" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">20–40K</text>
+<rect x="398" y="108.2" width="38" height="191.8" fill="var(--accent)"/>
+<rect x="444" y="131.0" width="38" height="169.0" fill="#d4537e"/>
+<text x="417" y="102.2" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">30%</text>
+<text x="463" y="125.0" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">26%</text>
+<text x="417" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">40–60K</text>
+<rect x="550" y="194.1" width="38" height="106.0" fill="var(--accent)"/>
+<rect x="596" y="241.5" width="38" height="58.5" fill="#d4537e"/>
+<text x="569" y="188.1" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">16%</text>
+<text x="615" y="235.5" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">9%</text>
+<text x="569" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">60–100K</text>
+<rect x="702" y="203.2" width="38" height="96.8" fill="var(--accent)"/>
+<rect x="748" y="268.8" width="38" height="31.2" fill="#d4537e"/>
+<text x="721" y="197.2" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">15%</text>
+<text x="767" y="262.8" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">5%</text>
+<text x="721" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">100K+</text>
+</svg></div>
+    <div class="legend" style="margin-top:4px"><span><i style="background:var(--accent)"></i> доля выручки</span><span><i style="background:#d4537e"></i> доля штук</span><span>сегменты в сум</span></div>
+    <div class="tw"><table class="pl"><thead><tr><th>Ценовой сегмент</th><th class="n">Выручка</th><th class="n">% выручки</th><th class="n">Продажи</th><th class="n">% штук</th></tr></thead><tbody><tr><td>&lt; 20 000 (бюджет)</td><td class="n">24,7M</td><td class="n">11,0%</td><td class="n">1 600</td><td class="n">24,4%</td></tr><tr><td>20 000–40 000 (масс-маркет)</td><td class="n">63,1M</td><td class="n">28,2%</td><td class="n">2 300</td><td class="n">35,1%</td></tr><tr class="lead"><td>40 000–60 000 (ядро выручки)</td><td class="n">66,1M</td><td class="n">29,5%</td><td class="n">1 700</td><td class="n">26,0%</td></tr><tr><td>60 000–100 000 (мёртвая зона)</td><td class="n">36,4M</td><td class="n">16,3%</td><td class="n">595</td><td class="n">9,0%</td></tr><tr><td>100 000+ (премиум: наборы/замки)</td><td class="n">33,3M</td><td class="n">14,9%</td><td class="n">316</td><td class="n">4,8%</td></tr></tbody></table></div>
+    <div class="call"><div class="ct">Что это меняет в решении</div><p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Продавцы:</strong> топ-3 держат 25%, лидер Housefect (11,66%) вдвое крупнее №2. Монополии нет — но все крупные <strong>ИП-перекупщики, ни одной фабрики</strong>: импорт из Китая, отстройка только дизайном/темой/брендом, не ценой. <strong>Цены:</strong> деньги в 20–60K (58% выручки), объём в дешёвом (<60K = 86% штук). Новое в этом прогоне — число карточек по бэндам: <strong>премиум 140–160K НЕ переполнен</strong> (лишь 94 карточки на 60 магазинов, но 124 продаж и 10,8M — здоровый островок подарочных наборов/замков), тогда как «мёртвая зона» 80–140K забита карточками при ~0,5 продажи на карточку. Целиться в <strong>дифференцированные 50–60K</strong> (замки/тематика) и <strong>подарочный премиум 140–160K</strong> — не в commodity-ядро и не в мёртвую середину.</p></div>
   </section>
-
-  <section>
-    <h2>Пять находок для решения</h2>
-    <div class="finds">
-      <div class="find"><div class="fn">01</div><div><div class="ft">Лидер не справляется со спросом</div><p>Его карточка за 60 дней сделала <a class="src" href="https://uzum.uz/ru/product/bloknot-v-kletku-chernyj---1-2279114?skuId=8159495">40,4M сум выручки и потеряла 8,2M (≈ 17%) на out-of-stock</a>; чёрный вариант вылетает из наличия за 6 дней. Спрос больше, чем поставка incumbent'а — это щель.</p></div></div>
-      <div class="find"><div class="fn">02</div><div><div class="ft">Поиск идёт на узбекском, не на русском</div><p>Топ-ключ — транслит <strong>blaknot</strong> (охваты 32 512), это в 2,4× больше русского <strong>блокнот</strong> (13 545); дальше <strong>daftar</strong> (узб. тетрадь, 10 791). Кто оптимизирует под русский — теряет основной трафик.</p></div></div>
-      <div class="find"><div class="fn">03</div><div><div class="ft">Commodity-клетка — маржинальный капкан</div><p>При чеке 30 000 сум фиксированные сборы Uzum (комиссия + логистика + упаковка + вывод) съедают ≈ 38% цены ещё до себестоимости и рекламы. ДРР 20–30% на старте добивает маржу в ноль.</p></div></div>
-      <div class="find"><div class="fn">04</div><div><div class="ft">Деньги — в дифференциации и премиуме</div><p>С отзывами продаются: <strong>замки</strong> (140–394 отзыва), <strong>исламская тема</strong> (JooyDoo 1 293), <strong>ароматизированные</strong>, <strong>подарочные наборы</strong> (150 000). В сегменте 40–99K фиксированные сборы — малая доля, абсолютная маржа с единицы в 3–5× выше.</p></div></div>
-      <div class="find"><div class="fn">05</div><div><div class="ft">Сезонность против «зайти к сентябрю»</div><p>За 12 месяцев <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_so7d0u2ngd">выраженного школьного пика у блокнотов нет</a>, максимум — зима. Данные ставку на сентябрь не подтверждают.</p></div></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Юнит-экономика · на 1 единицу</h2>
-    <h3>Премиум против commodity</h3>
-    <p>Слева — рекомендуемый вариант (блокнот с замком, ASP 55 000 сум, себестоимость landed 18 000 при наценке ≈ ×3). Справа — товарная клетка «как у лидера» (29 700). Обе при целевом ДРР 15%.</p>
-    <div class="tw">
-      <table class="pl">
-        <thead><tr><th>Статья</th><th class="n">Премиум 55K</th><th class="n">Commodity 30K</th></tr></thead>
-        <tbody>
-          <tr><td>Цена продажи (ASP)</td><td class="n">55 000</td><td class="n">29 700</td></tr>
-          <tr><td>Себестоимость landed</td><td class="n">−18 000</td><td class="n">−10 000</td></tr>
-          <tr><td>Комиссия Uzum 15%</td><td class="n">−8 250</td><td class="n">−4 455</td></tr>
-          <tr><td>Логистика Uzum</td><td class="n">−5 000</td><td class="n">−5 000</td></tr>
-          <tr><td>Упаковка + хранение</td><td class="n">−1 500</td><td class="n">−1 500</td></tr>
-          <tr><td>Вывод 1% + возврат</td><td class="n">−925</td><td class="n">−672</td></tr>
-          <tr><td>Реклама (ДРР 15%)</td><td class="n">−8 250</td><td class="n">−4 455</td></tr>
-          <tr><td><strong>Чистая прибыль / ед.</strong></td><td class="n pos">13 075 <span class="pct">23,8%</span></td><td class="n">3 618 <span class="pct">12,2%</span></td></tr>
-          <tr><td>ROI на закупку</td><td class="n pos">72,6%</td><td class="n">36,2%</td></tr>
-          <tr><td>Порог безубыт. ДРР</td><td class="n">38,8%</td><td class="n">27,2%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:14px">Разница решает: премиум даёт <strong>$1,09 прибыли с единицы против $0,30</strong>, а запас по ДРР (38,8% против 27,2%) означает, что реклама на старте не убивает экономику. У commodity ранний ДРР 25–30% пробивает порог безубыточности — карточка работает в ноль или в минус.</p>
-
+<section><h2>Пять находок для решения</h2><div class="finds"><div class="find"><div class="fn">01</div><div><div class="ft">Ниша растёт год к году, а не падает — правка первого прогона</div><p>Сравнение одинаковых месяцев: июнь <a class="src" href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">176,6M → 224,7M (+27%)</a>, июль 197,9M → 223,9M (+13%). «−14% г/г» первого прогона — это 30-дневное окно к июню (сезонный сход после января), а не годовой тренд. Реально ниша <strong>расширяется</strong> — вход по тренду, а не против.</p></div></div><div class="find"><div class="fn">02</div><div><div class="ft">Два сезонных пика: школа (август) и Новый год</div><p>Август '25 дал 314,3M (<strong>+59% к июлю</strong>) — школьная подготовка; декабрь–январь — новогодний пик (406M → 598M). Первый прогон заключил «школьного пика нет», сняв только 2026 (где августа ещё не было). Для запуска — <strong>два окна разгона: август и декабрь</strong>, а не одно.</p></div></div><div class="find"><div class="fn">03</div><div><div class="ft">Деньги — в замках, тематике и наборах, не в commodity-клетке</div><p>Под-сегменты с наибольшей упущенной выручкой (недозакрытый спрос): <strong>тематические Retro/BTS/аниме — 12M</strong> (лидер стар, остаток 18, улетает за 5 дней), <strong>замки/кодовые — 5M при слабейшем рве (83 отзыва)</strong>, <strong>подарочные наборы — 5M</strong>. Commodity-клетка 30K — капкан фикс-сборов. Целевой SKU — блокнот с замком 50–58K или тематический с нормальным остатком.</p></div></div><div class="find"><div class="fn">04</div><div><div class="ft">Чистый импорт — нет моата, но и ценой не отстроиться</div><p>Все крупные продавцы — <a class="src" href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_usw9zoa0cd">ИП-физлица и сам Uzum, ни одной производственной фабрики</a>. Категория импортная (Китай→ресейл): локального моата по себестоимости нет (плюс — входишь на равных), но и демпингом не выделиться (минус). Отстройка — <strong>тема, дизайн, подарочный формат, бренд</strong>.</p></div></div><div class="find"><div class="fn">05</div><div><div class="ft">Главный спрос — узбекский и подарочно-тематический, не «блокнот»</div><p>SEO: <strong>blaknot (36 341) в 2,25× больше русского «блокнот» (16 141)</strong> — узбекская латиница доминирует. И крупнейший спрос не на commodity: <strong>«erkaklar uchun sovg'alar to'plami» (мужские наборы) — 35 944 охватов при коэф. спроса 98 и лишь 366 карточках</strong>, плюс эстетика pinterest / bts / dior / anime. Это тот же спрос, что виден в упущенной выручке слоя конкурентов — вход по узбекским подарочно-тематическим ключам.</p></div></div></div></section>
+<section><h2>Юнит-экономика · на 1 единицу</h2>
+    <h3>Замок/тематика 55K против «Commodity 30K»</h3>
+    <p>Слева — рекомендуемый вариант (блокнот с <strong>замком/тематикой</strong>, ASP 55 000 сум = верх сегмента 40–60K, себестоимость landed 18 000 при наценке ≈ ×3 из Китая). Справа — товарная клетка «как у лидера» (29 700). Обе при целевом ДРР 15%. Замок/тематика попадает в сегмент, где фиксированные сборы Uzum — малая доля чека и держится здоровая маржа; commodity-клетка — в капкане фикс-сборов.</p>
+    <div class="tw"><table class="pl"><thead><tr><th>Статья</th><th class="n">Замок/тематика 55K</th><th class="n">Commodity 30K</th></tr></thead><tbody><tr><td>Цена продажи (ASP)</td><td class="n">55 000</td><td class="n">30 000</td></tr><tr><td>Себестоимость landed</td><td class="n">-18 000</td><td class="n">-10 000</td></tr><tr><td>Комиссия Uzum</td><td class="n">-8 250</td><td class="n">-4 500</td></tr><tr><td>Логистика Uzum</td><td class="n">-5 000</td><td class="n">-5 000</td></tr><tr><td>Упаковка + хранение</td><td class="n">-1 500</td><td class="n">-1 500</td></tr><tr><td>Вывод + резерв возврата</td><td class="n">-925</td><td class="n">-675</td></tr><tr><td>Реклама (ДРР)</td><td class="n">-8 250</td><td class="n">-4 500</td></tr><tr><td><strong>Чистая прибыль / ед.</strong></td><td class="n pos">13 075 <span class="pct">23,8%</span></td><td class="n">3 825 <span class="pct">12,8%</span></td></tr><tr><td>ROI на закупку</td><td class="n pos">72,6%</td><td class="n">38,2%</td></tr><tr><td>Порог безубыт. ДРР</td><td class="n">38,8%</td><td class="n">27,8%</td></tr></tbody></table></div>
+    <p style="margin-top:14px">Разница решает: дифференцированный SKU даёт <strong>≈ $1,09 прибыли с единицы против $0,30</strong> у commodity, и запас по порогу ДРР (≈39% против ≈27%) означает, что реклама на старте не убивает экономику. У commodity ранний ДРР 25–30% пробивает безубыточность — карточка работает в ноль. Импортный landed (Китай ×3) — единственная незакрытая неизвестная; если найти дешевле, вся правая колонка чувствительности сдвигается в зелёное.</p>
     <h3 style="margin-top:30px">Калькулятор — покрутите допущения</h3>
-    <div class="calc">
-      <div class="calc-grid">
-        <div class="inputs">
-          <div class="field"><label for="asp">Цена продажи (ASP)</label><div><input id="asp" class="num" type="number" value="55000"><span class="unit"> сум</span></div></div>
-          <div class="field"><label for="land">Себестоимость landed</label><div><input id="land" class="num" type="number" value="18000"><span class="unit"> сум</span></div></div>
-          <div class="field"><label for="comm">Комиссия Uzum</label><div><input id="comm" class="num" type="number" value="15"><span class="unit"> %</span></div></div>
-          <div class="field"><label for="logi">Логистика Uzum</label><div><input id="logi" class="num" type="number" value="5000"><span class="unit"> сум</span></div></div>
-          <div class="field"><label for="drr">ДРР (реклама)</label><div><input id="drr" class="num" type="number" value="15"><span class="unit"> %</span></div></div>
-        </div>
-        <div class="outs">
-          <div class="out hero"><span class="ol">Чистая прибыль / ед.</span><span class="ov" id="o_net">—</span></div>
-          <div class="out"><span class="ol">Чистая маржа</span><span class="ov" id="o_mar">—</span></div>
-          <div class="out"><span class="ol">ROI на закупку</span><span class="ov" id="o_roi">—</span></div>
-          <div class="out"><span class="ol">Порог безубыт. ДРР</span><span class="ov" id="o_be">—</span></div>
-        </div>
+    <div class="calc"><div class="calc-grid">
+      <div class="inputs">
+        <div class="field"><label for="asp">Цена продажи (ASP)</label><div><input id="asp" class="num" type="number" value="55000"><span class="unit"> сум</span></div></div>
+        <div class="field"><label for="land">Себестоимость landed</label><div><input id="land" class="num" type="number" value="18000"><span class="unit"> сум</span></div></div>
+        <div class="field"><label for="comm">Комиссия Uzum</label><div><input id="comm" class="num" type="number" value="15"><span class="unit"> %</span></div></div>
+        <div class="field"><label for="logi">Логистика Uzum</label><div><input id="logi" class="num" type="number" value="5000"><span class="unit"> сум</span></div></div>
+        <div class="field"><label for="drr">ДРР (реклама)</label><div><input id="drr" class="num" type="number" value="15"><span class="unit"> %</span></div></div>
       </div>
-      <p class="calc-note">Фиксировано: упаковка 1 000 + хранение 500 + вывод 1% от ASP + резерв возврата 5% × 7 500 сум. Прибыль в $ — по курсу 11 950. Зелёный ≥ 20% маржи · жёлтый 10–20% · красный &lt; 10%.</p>
+      <div class="outs">
+        <div class="out hero"><span class="ol">Чистая прибыль / ед.</span><span class="ov" id="o_net">—</span></div>
+        <div class="out"><span class="ol">Чистая маржа</span><span class="ov" id="o_mar">—</span></div>
+        <div class="out"><span class="ol">ROI на закупку</span><span class="ov" id="o_roi">—</span></div>
+        <div class="out"><span class="ol">Порог безубыт. ДРР</span><span class="ov" id="o_be">—</span></div>
+      </div>
     </div>
-
-    <h3 style="margin-top:30px">Чувствительность маржи · ASP 55 000</h3>
-    <p>Ключевая неопределённость — себестоимость landed (канал закупки не зафиксирован) и ДРР. Ячейки — чистая маржа при разных комбинациях.</p>
-    <div class="tw">
-      <table class="heat">
-        <thead><tr><th>landed ↓ / ДРР →</th><th class="n">10%</th><th class="n">15%</th><th class="n">20%</th><th class="n">25%</th></tr></thead>
-        <tbody>
-          <tr><td>14 000</td><td class="c hg">36,0</td><td class="c hg">31,0</td><td class="c hg">26,0</td><td class="c hg">21,0</td></tr>
-          <tr><td>18 000 <span class="pct">база</span></td><td class="c hg">28,8</td><td class="c hg">23,8</td><td class="c ha">18,8</td><td class="c ha">13,8</td></tr>
-          <tr><td>22 000</td><td class="c hg">21,5</td><td class="c ha">16,5</td><td class="c ha">11,5</td><td class="c hr">6,5</td></tr>
-          <tr><td>26 000</td><td class="c ha">14,2</td><td class="c hr">9,2</td><td class="c hr">4,2</td><td class="c hr">−0,8</td></tr>
-        </tbody>
-      </table>
+    <p class="calc-note">Фиксировано: упаковка 1 000 + хранение 500 + вывод 1% от ASP + резерв возврата 5% × 7 500 сум. Прибыль в $ — по курсу 11 950. Зелёный ≥ 20% маржи · жёлтый 10–20% · красный &lt; 10%.</p>
     </div>
-    <div class="legend">
-      <span><i style="background:var(--good)"></i> ≥ 20% — здоровая</span>
-      <span><i style="background:var(--warn)"></i> 10–20% — терпимо</span>
-      <span><i style="background:var(--bad)"></i> &lt; 10% — не заходить</span>
-    </div>
-    <p style="margin-top:14px;font-size:13px;color:var(--faint)">Вывод: экономика держится, пока landed ≤ 22 000 сум и ДРР ≤ 20%. Дорогая закупка (26K+) плюс дорогая реклама выносят вариант в красную зону — тогда нужен либо чек выше 55K, либо органический трафик по узбекским ключам.</p>
+    <h3 style="margin-top:30px">Чувствительность маржи · ASP 55 000</h3>
+    <p>Ключевая неопределённость — себестоимость landed (канал закупки не зафиксирован, все конкуренты возят из Китая) и ДРР. Ячейки — чистая маржа при разных комбинациях.</p>
+    <div class="tw"><table class="heat"><thead><tr><th>landed ↓ / ДРР →</th><th class="n">10%</th><th class="n">15%</th><th class="n">20%</th><th class="n">25%</th></tr></thead><tbody><tr><td>14 000</td><td class="c hg">36,0</td><td class="c hg">31,0</td><td class="c hg">26,0</td><td class="c hg">21,0</td></tr><tr><td>18 000 <span class="pct">база</span></td><td class="c hg">28,8</td><td class="c hg">23,8</td><td class="c ha">18,8</td><td class="c ha">13,8</td></tr><tr><td>22 000</td><td class="c hg">21,5</td><td class="c ha">16,5</td><td class="c ha">11,5</td><td class="c hr">6,5</td></tr><tr><td>26 000</td><td class="c ha">14,2</td><td class="c hr">9,2</td><td class="c hr">4,2</td><td class="c hr">-0,8</td></tr></tbody></table></div>
+    <div class="legend"><span><i style="background:var(--good)"></i> ≥ 20% — здоровая</span><span><i style="background:var(--warn)"></i> 10–20% — терпимо</span><span><i style="background:var(--bad)"></i> &lt; 10% — не заходить</span></div>
+    <p style="margin-top:14px;font-size:13px;color:var(--faint)">Экономика держится, пока landed ≤ 22 000 сум и ДРР ≤ 20% — зона широкая. Дорогая закупка (26K+) плюс дорогая реклама выносят в красную зону; тогда нужен либо чек выше 55K (подарочный набор 100–150K), либо органический трафик по узбекским подарочно-тематическим ключам вместо платного.</p>
   </section>
-
-  <section>
-    <h2>Тест одного SKU · как это выглядит в деньгах</h2>
-    <div class="tw">
-      <table class="pl">
-        <thead><tr><th>Параметр</th><th class="n">Значение</th></tr></thead>
-        <tbody>
-          <tr><td>Первая партия</td><td class="n">300 ед.</td></tr>
-          <tr><td>Закупка (landed 18 000)</td><td class="n">5,40M сум · ≈ $452</td></tr>
-          <tr><td>Прибыль с единицы (ДРР 15%)</td><td class="n pos">13 075 сум</td></tr>
-          <tr><td>Скорость продаж (допущение)</td><td class="n">≈ 150 ед. / мес</td></tr>
-          <tr><td>Окупаемость партии</td><td class="n">≈ 174 ед. (~5–6 недель)</td></tr>
-          <tr><td>Прибыль за цикл (~2 мес)</td><td class="n pos">3,92M сум · ≈ $328</td></tr>
-          <tr><td>Заморожено капитала на SKU</td><td class="n">≈ $450–500</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="call">
-      <div class="ct">Как ложится в бюджет $6 000</div>
-      <p style="margin:0;color:var(--muted);font-size:14.5px">1–2 таких SKU занимают ≈ $900–1 000 оборотного капитала. Остальное — на другие, более ёмкие ниши, рекламу и обязательный резерв под дозаказ победителя (лид-тайм 1,5 мес). Блокноты здесь — одна-две гипотезы «пробного портфеля», а не вся ставка.</p>
-    </div>
+<section><h2>Тест одного SKU · как это выглядит в деньгах</h2>
+    <div class="tw"><table class="pl"><thead><tr><th>Параметр</th><th class="n">Значение</th></tr></thead><tbody><tr><td>Первая партия</td><td class="n">300 ед.</td></tr><tr><td>Закупка (landed 18 000)</td><td class="n">5,40M сум · ≈ $452</td></tr><tr><td>Прибыль с единицы (ДРР 15%)</td><td class="n pos">13 075 сум</td></tr><tr><td>Скорость продаж (допущение)</td><td class="n">≈ 150 ед. / мес</td></tr><tr><td>Окупаемость партии</td><td class="n">≈ 174 ед.</td></tr><tr><td>Прибыль за цикл</td><td class="n pos">3,92M сум · ≈ $328</td></tr></tbody></table></div>
+    <div class="call"><div class="ct">Как ложится в бюджет</div><p style="margin:0;color:var(--muted);font-size:14.5px">Один такой SKU занимает ≈ $450–500 оборотного капитала — в пробном портфеле блокноты тянут на <strong>1–2 гипотезы</strong> (замок + тематический), а не на всю ставку. Ниша мала ($18,7k/мес), но растёт и имеет чёткие щели — это <strong>дополнение к ассортименту под сезонные окна (авг/дек)</strong>, а не самостоятельный бизнес. Держать 30–40% под дозаказ победителя (лид-тайм из Китая ~1,5 мес).</p></div>
   </section>
-
-  <section>
-    <h2>Что дальше</h2>
-    <ul>
-      <li>Зафиксировать канал закупки (Китай / Корея / локально) — это последняя неизвестная в модели, от неё зависит вся правая колонка чувствительности.</li>
-      <li>Сузить под-нишу: отдельный конкурентный срез по «замкам» и «подарочным наборам» — найти вариант с самым слабым защитным рвом (мало отзывов + высокая упущенная выручка).</li>
-      <li>Собрать карточку сразу под узбекские ключи (blaknot, daftar) — бесплатное преимущество над теми, кто пишет только по-русски.</li>
-      <li>Прогнать финальный выбранный SKU через вашу основную финмодель для сверки с калькулятором выше.</li>
-    </ul>
+<section><h2>Что дальше</h2><ul><li>Зафиксировать целевой под-сегмент: <strong>замок/кодовый 50–58K</strong> (щель 5M, слабейший ров 83 отзыва) как первую карточку, тематический Retro/BTS с нормальным остатком (щель 12M) — как вторую.</li><li>Собрать карточку под <strong>узбекские подарочно-тематические ключи</strong> (blaknot, sovg'a to'plami, bts daftar, pinterest bloknot) — крупнейший недоокученный трафик, где даже generic-лидеры слабы.</li><li>Зафиксировать канал закупки из Китая и landed — единственная незакрытая переменная модели; проверить наличие дешевле 18K для сдвига чувствительности в зелёное.</li><li>Спланировать разгон под <strong>два пика — август (школа) и декабрь (Новый год)</strong>; не входить в летний штиль (июнь–июль).</li><li>Прогнать финальный выбранный SKU через основную финмодель для сверки с калькулятором выше.</li></ul></section>
+<section><h2>Источники · провалиться в аналитику</h2>
+    <div class="srclist"><div class="srcrow"><div class="sl">Метрики ниши (ёмкость, оборот, помесячно + YoY)<small>ZoomSelling → Ниши · фильтр: блокноты</small></div><a href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">открыть ↗</a></div><div class="srcrow"><div class="sl">Ценовые сегменты + число магазинов/карточек по бэндам<small>ZoomSelling → Ценовая сегментация · Канцтовары → блокноты</small></div><a href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_g4o1a65bfd">открыть ↗</a></div><div class="srcrow"><div class="sl">Продавцы по юрлицам (доли, ИП vs фабрики)<small>ZoomSelling → Магазины и селлеры → Селлеры</small></div><a href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_usw9zoa0cd">открыть ↗</a></div><div class="srcrow"><div class="sl">Топ-карточки: возраст, упущенная выручка, остаток<small>ZoomSelling → Подбор товаров → по карточкам</small></div><a href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_it28tcl3pd">открыть ↗</a></div><div class="srcrow"><div class="sl">SEO: топ-ключи ниши, охваты, uz vs ru, коэф. спроса<small>ZoomSelling → SEO → TOP-ключи · ниша блокноты</small></div><a href="https://lookerstudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_z04lrcojsd">открыть ↗</a></div><div class="srcrow"><div class="sl">Витрина «блокнот» + карточки-лидеры<small>Uzum Market · ≈ 3 300 карточек</small></div><a href="https://uzum.uz/ru/search?query=%D0%B1%D0%BB%D0%BE%D0%BA%D0%BD%D0%BE%D1%82">открыть ↗</a></div></div>
+    <p class="foot">Ссылки ZoomSelling открываются под вашим Google-аккаунтом (доступ Seller+). Фильтр «блокноты» на страницах применяется через «поиск ниш» (Канцтовары → бумажная продукция → блокноты и записные книжки → блокноты). YoY снят помесячными пресетами обоих лет; январь '25 отдельным месяцем в пресетах недоступен (даны месяцы за ~12 мес + кварталы). Момент лидера: последние 30 дн — из среза по карточкам (624 шт), предыдущие 30 дн (≈734) оценены из −15% MoM; точные rolling-окна не снимались. Допущения юнит-экономики: комиссия и логистика Uzum ориентировочные (полосы 12–18% и 5 000–8 000 сум), уточняются в кабинете селлера; landed принят для канала «Китай ×3» и требует проверки; резерв возврата 5% — оценка. Снимок: 12.07.2026, период 30 дней (динамика — 12 месяцев).</p>
   </section>
-
-  <section>
-    <h2>Источники · провалиться в аналитику</h2>
-    <div class="srclist">
-      <div class="srcrow"><div class="sl">Обзор рынка Uzum<small>ZoomSelling → Обзор</small></div><a href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_1fdalbtcpd">открыть ↗</a></div>
-      <div class="srcrow"><div class="sl">Метрики ниши (ёмкость, оборот, продавцы)<small>ZoomSelling → Ниши · фильтр: блокноты</small></div><a href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">открыть ↗</a></div>
-      <div class="srcrow"><div class="sl">Годовая динамика и сезонность<small>ZoomSelling → Динамика</small></div><a href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_so7d0u2ngd">открыть ↗</a></div>
-      <div class="srcrow"><div class="sl">Ценовые сегменты<small>ZoomSelling → Ценовая сегментация</small></div><a href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_g4o1a65bfd">открыть ↗</a></div>
-      <div class="srcrow"><div class="sl">Топ-карточки (выручка, отзывы, остаток, позиция)<small>ZoomSelling → Подбор товаров</small></div><a href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_it28tcl3pd">открыть ↗</a></div>
-      <div class="srcrow"><div class="sl">Витрина «блокноты» + плагин по карточкам<small>Uzum Market · 3 326 товаров</small></div><a href="https://uzum.uz/ru/search?query=%D0%B1%D0%BB%D0%BE%D0%BA%D0%BD%D0%BE%D1%82">открыть ↗</a></div>
-      <div class="srcrow"><div class="sl">Карточка-лидер: выручка, упущенная выручка, ключи<small>Uzum · Блокнот в клетку А5 — Housefect</small></div><a href="https://uzum.uz/ru/product/bloknot-v-kletku-chernyj---1-2279114?skuId=8159495">открыть ↗</a></div>
-    </div>
-    <p class="foot">Ссылки ZoomSelling открываются под вашим Google-аккаунтом (доступ Seller+). Фильтр «блокноты» на страницах ниш применяется через контрол «поиск ниш». Допущения юнит-экономики: комиссия и тариф логистики Uzum — ориентировочные (полосы 12–18% и 5 000–8 000 сум), уточняются в кабинете селлера; себестоимость landed принята для канала «Китай, наценка ≈ ×3». Снимок данных: 11.07.2026, период 30 дней (динамика — 365 дней).</p>
-  </section>
-
-  <section style="border-bottom:none;padding-bottom:8px">
-    <h2>Сборка · модель · статус</h2>
+<section style="border-bottom:none;padding-bottom:8px"><h2>Сборка · модель · статус</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:22px">
-      <div class="call" style="margin-top:0">
-        <div class="ct">Собрано агентной системой</div>
-        <p style="margin:0;font-family:var(--mono);font-size:14px;color:var(--ink)">Constantin_Project4_Uzum_AgenticV1.1</p>
-      </div>
-      <div class="call" style="margin-top:0">
-        <div class="ct">Модель</div>
-        <p style="margin:0;font-family:var(--mono);font-size:14px;color:var(--ink)">Fable 5</p>
-      </div>
+      <div class="call" style="margin-top:0"><div class="ct">Собрано агентной системой</div><p style="margin:0;font-family:var(--mono);font-size:14px;color:var(--ink)">Constantin_Project4_Uzum_AgenticV2 (углублённый прогон)</p></div>
+      <div class="call" style="margin-top:0"><div class="ct">Модель</div><p style="margin:0;font-family:var(--mono);font-size:14px;color:var(--ink)">Opus 4.8</p></div>
     </div>
-    <div class="ct" style="margin-bottom:12px">Открытые вопросы — на утверждение</div>
-    <div style="display:flex;flex-direction:column;gap:11px">
-      <div style="display:flex;align-items:center;gap:12px">
-        <span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span>
-        <span style="font-size:15px;color:var(--ink)">Утвердить методологию</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:12px">
-        <span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span>
-        <span style="font-size:15px;color:var(--ink)">Утвердить фин-модель</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:12px">
-        <span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span>
-        <span style="font-size:15px;color:var(--ink)">Утвердить команду на запуск</span>
-      </div>
-    </div>
+    <div class="ct" style="margin-bottom:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Открытые вопросы — на утверждение</div>
+    <div style="display:flex;flex-direction:column;gap:11px"><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Утвердить пересмотр вердикта: рынок растёт (не падает), фокус на замок/тематика/наборы</span></div><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Утвердить целевой под-сегмент и первую карточку (замок 50–58K)</span></div><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Зафиксировать канал закупки Китай и landed</span></div><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Утвердить план запуска под два пика (август + декабрь)</span></div></div>
   </section>
-
-</div>
-</div>
-
+</div></div>
 <script>
 (function(){
   var ids=["asp","land","comm","logi","drr"];
@@ -639,5 +405,4 @@
   calc();
 })();
 </script>
-</body>
-</html>
+</body></html>
